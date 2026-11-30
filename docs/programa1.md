@@ -14,21 +14,32 @@
 
 O código está em `src/Analisador.hs`:
 
-- `separarPalavras :: String -> [String]` normaliza o texto com `Text.toCaseFold`, substitui separadores por espaços usando `map` e extrai palavras com `words`.
-- Letras acentuadas são preservadas. Pontuação, sublinhados e dígitos decimais separam palavras. O case folding Unicode também normaliza casos como `Straße` para `strasse`.
-- `contarFrequencias :: [String] -> Map String Int` usa `foldl'` e `Map.insertWith (+)` para acumular as ocorrências em um mapa imutável.
+- `separarPalavras :: String -> [String]`: `map` converte letras em minúsculas com `toLower` e os demais caracteres em espaços. Depois, `words` separa as palavras.
+- Letras acentuadas são preservadas. A conversão usa minúsculas simples: `AÇÃO` vira `ação`. Não realiza case folding completo: `Straße` vira `straße`.
+- `contarFrequencias :: [String] -> [(String, Int)]`: `sort` ordena e `group` reúne palavras iguais. A list comprehension separa cada grupo em `palavra : outras` e conta `1 + length outras`.
 - As duas funções são puras. A saída no terminal fica em `app/Main.hs`, separada do processamento.
 
-Os testes em `test/Spec.hs` incluem o exemplo do enunciado, entradas vazias, pontuação, números, espaços em branco, acentos e normalização Unicode. Execute `cabal test --test-show-details=direct`.
+Exemplo das etapas da contagem:
+
+```haskell
+sort ["uva", "pera", "uva"]
+-- ["pera", "uva", "uva"]
+
+group ["pera", "uva", "uva"]
+-- [["pera"], ["uva", "uva"]]
+
+contarFrequencias ["uva", "pera", "uva"]
+-- [("pera", 1), ("uva", 2)]
+```
 
 ## Conceitos funcionais
 
 | Conceito | Aplicação concreta | Estado |
 | --- | --- | --- |
 | `map` | Transformar caracteres para separar palavras. | Implementado |
-| Fold (`foldl'`) | Construir o mapa de ocorrências. | Implementado |
-| Lambda e funções de ordem superior | Passar a função de atualização das contagens para `foldl'`. | Implementado |
+| Lambda | Definir as transformações passadas a `map`. | Implementado |
+| Funções de ordem superior | Usar `map`, que recebe funções como argumento. | Implementado |
 | Composição (`.`) | Combinar normalização, transformação e separação. | Implementado |
-| Imutabilidade e funções puras | Retornar listas e mapas sem alterar os argumentos. | Implementado |
+| Imutabilidade e funções puras | Retornar listas sem alterar os argumentos. | Implementado |
 | `filter` | Selecionar palavras que não são stopwords. | Planejado |
 | Ordenação com critério funcional | Ordenar por frequência ou alfabeticamente. | Planejado |
