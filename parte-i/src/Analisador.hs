@@ -19,14 +19,21 @@ contarFrequencias palavras =
 
 -- palavrasMaisFrequentes :: [(String, Int)] -> Int -> [String]
 
--- removerStopwords :: [String] -> String
+-- Remove as palavras pouco relevantes para a análise,
+-- como artigos, preposições e conjunções
+removerStopwords :: [String] -> [String]
+removerStopwords palavras =
+    [x | x <- palavras, x `notElem` stopwords]
+    where
+        stopwords = ["a", "o", "as", "os", "um", "uma", "de", "da", "do",
+                    "em", "com", "para", "por", "e", "ou", "mas"]
 
 -- Calcula a frequência; importante pela conversão de Int para Float
-frequencia :: Int -> Int -> Float
-frequencia _ 0 = 0
-frequencia quantidade total = fromIntegral quantidade / fromIntegral total
 
 -- Calcula a frequência relativa de cada palavra (proporção; porcentagem)
 frequenciaRelativa :: [(String, Int)] -> Int -> [(String, Float)]
 frequenciaRelativa [] _ = []
-frequenciaRelativa ((palavra, quantidade):resto) total = (palavra, frequencia quantidade total) : frequenciaRelativa resto total
+frequenciaRelativa ((palavra, quantidade):resto) total =
+    (palavra, frequencia) : frequenciaRelativa resto total
+    where
+        frequencia = fromIntegral quantidade / fromIntegral total

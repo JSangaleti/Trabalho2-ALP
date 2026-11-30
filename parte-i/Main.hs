@@ -12,7 +12,7 @@ executar leitura = do
 
 mostrarResultado :: String -> IO ()
 mostrarResultado texto = do
-    let palavras = separarPalavras texto
+    let palavras = removerStopwords (separarPalavras texto)
         total = contarPalavras palavras
         frequencias = contarFrequencias palavras
 
