@@ -12,10 +12,15 @@ executar leitura = do
 
 mostrarResultado :: String -> IO ()
 mostrarResultado texto = do
-    let palavras = removerStopwords (separarPalavras texto)
+    let palavras = separarPalavras texto
         total = contarPalavras palavras
         frequencias = contarFrequencias palavras
 
+    let palavras_sem_stopwords = removerStopwords palavras
+        total_sem_stopwords = contarPalavras palavras_sem_stopwords
+        frequencias_sem_stopwords = contarFrequencias palavras_sem_stopwords
+
+    putStrLn "!!! COM AS STOPWORDS !!!"
     putStrLn "Palavras:"
     putStrLn (unwords palavras)
 
@@ -27,6 +32,19 @@ mostrarResultado texto = do
     putStrLn "Frequências relativas:"
     mapM_ exibirFrequenciaRelativa
         (frequenciaRelativa frequencias total)
+
+    putStrLn "!!! SEM AS STOPWORDS !!!"
+    putStrLn "Palavras:"
+    putStrLn (unwords palavras_sem_stopwords)
+
+    exibirQuantidade total_sem_stopwords
+
+    putStrLn "Frequências:"
+    mapM_ exibirFrequencia frequencias_sem_stopwords
+
+    putStrLn "Frequências relativas:"
+    mapM_ exibirFrequenciaRelativa
+        (frequenciaRelativa frequencias_sem_stopwords total_sem_stopwords)
 
     putStrLn "Quantas palavras mais frequentes deseja visualizar?"
     n <- readLn
