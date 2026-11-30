@@ -2,12 +2,12 @@
 
 ## Checklist
 
-- [ ] **Leitura de texto:** permitir que o usuário informe um texto diretamente ou carregue o conteúdo de um arquivo.
+- [x] **Leitura de texto:** permitir que o usuário informe um texto diretamente ou carregue o conteúdo de um arquivo.
 - [ ] **Contagem de palavras:** identificar a quantidade total de palavras presentes no texto.
 - [x] **Frequência de palavras:** contabilizar quantas vezes cada palavra aparece no texto, com `contarFrequencias`.
 - [ ] **Palavras mais frequentes:** apresentar as palavras que aparecem com maior frequência, permitindo ao usuário definir quantas deseja visualizar.
 - [ ] **Remoção de palavras comuns:** permitir desconsiderar palavras pouco relevantes para a análise, como artigos, preposições e conjunções (stopwords).
-- [ ] **Ordenação:** apresentar os resultados ordenados por frequência ou alfabeticamente.
+- [x] **Ordenação:** apresentar os resultados ordenados por frequência ou alfabeticamente.
 - [ ] **Frequência relativa:** calcular a proporção de ocorrência de cada palavra em  relação ao total de palavras consideradas na análise.
 
 ## Implementação em Haskell
