@@ -1,2 +1,12 @@
 .git/
-codigo/__pycache__/
+
+# Artefatos de compilação do Haskell/Cabal
+/dist-newstyle/
+/dist/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+.ghc.environment.*
+/cabal.project.local
+/cabal.project.local~

@@ -1,0 +1,43 @@
+cabal-version: 2.4
+name: trabalho2-alp
+version: 0.1.0.0
+synopsis: Analisador de textos para o trabalho de programacao funcional
+description: Base em Haskell para as aplicacoes de Aspectos de Linguagens de Programacao.
+category: Education
+author: Juliano Rubio Sangaleti, Maria Vitória Polido de Souza
+build-type: Simple
+extra-doc-files:
+    README.md
+    docs/programa1.md
+    docs/programa2.md
+
+common configuracao
+    default-language: Haskell2010
+    ghc-options: -Wall
+    build-depends:
+        base >=4.17 && <5
+
+library
+    import: configuracao
+    hs-source-dirs: src
+    exposed-modules: Analisador
+    build-depends:
+        containers >=0.6 && <0.9,
+        text >=1.2 && <2.2
+
+executable trabalho2-alp
+    import: configuracao
+    hs-source-dirs: app
+    main-is: Main.hs
+    build-depends:
+        containers >=0.6 && <0.9,
+        trabalho2-alp
+
+test-suite analisador-test
+    import: configuracao
+    type: exitcode-stdio-1.0
+    hs-source-dirs: test
+    main-is: Spec.hs
+    build-depends:
+        containers >=0.6 && <0.9,
+        trabalho2-alp

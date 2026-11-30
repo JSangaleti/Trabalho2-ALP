@@ -36,16 +36,64 @@ O grupo deverá identificar, no código-fonte e no README, onde os conceitos fun
 
 ## Linguagem e ferramentas
 
-A linguagem escolhida foi **Python**, pelo equilíbrio entre facilidade de implementação e clareza para explicar o código na apresentação.
+A linguagem escolhida é **Haskell**, por oferecer funções puras, estruturas imutáveis e funções de ordem superior como parte central da linguagem. Isso permite demonstrar diretamente os conceitos de programação funcional exigidos pelo trabalho.
+
+- **GHC 9.4 ou superior:** compilador e interpretador de Haskell.
+- **Cabal:** gerenciamento do projeto, compilação e testes.
+- **Bibliotecas:** `base`, `containers` (mapas imutáveis) e `text` (normalização Unicode).
+
+Os limites de versão das dependências estão em `trabalho2-alp.cabal`. O ambiente virtual Python deixou de ser necessário.
 
 ## Instruções de instalação e execução
 
-Como estamos utilizando um ambiente virtual (pyvenv), para rodar o projeto, basta executar o arquivo `main.py`.
+Instale GHC e Cabal, por exemplo com o [GHCup](https://www.haskell.org/ghcup/). Na raiz do repositório:
 
-Via terminal Linux: 
 ```sh
-./main.py
+cabal build
+cabal run trabalho2-alp
 ```
+
+O executável separa as palavras do texto de exemplo e mostra as frequências em ordem alfabética. A palavra `funções` tem frequência `3`, e `podem` e `ser` têm frequência `2`.
+
+Para testar ou explorar as funções no interpretador:
+
+```sh
+cabal test --test-show-details=direct
+cabal repl lib:trabalho2-alp
+```
+
+Exemplo no GHCi:
+
+```haskell
+mapM_ putStrLn (separarPalavras "AÇÃO, ação!")
+-- ação
+-- ação
+sum (contarFrequencias (separarPalavras "AÇÃO, ação!"))
+-- 2
+```
+
+## Estrutura do projeto
+
+- `src/Analisador.hs`: funções puras `separarPalavras` e `contarFrequencias`.
+- `app/Main.hs`: execução do exemplo e saída no terminal.
+- `test/Spec.hs`: testes de normalização Unicode, separação e frequências.
+- `docs/programa1.md` e `docs/programa2.md`: andamento e conceitos de cada aplicação.
+- `trabalho2-alp.cabal` e `cabal.project`: configuração do projeto.
+- `Trabalho 2 (2026-2).pdf`: enunciado da disciplina.
+
+## Estado atual e conceitos implementados
+
+A migração mantém a base já iniciada: separação de palavras com normalização de maiúsculas/minúsculas e contagem de frequências. A leitura de entrada, os demais recursos do analisador e o Jogo da Vida ainda estão pendentes, conforme os documentos abaixo.
+
+| Conceito | Aplicação no código |
+| --- | --- |
+| Funções puras e imutabilidade | As duas funções de `src/Analisador.hs` recebem dados e retornam novos valores sem efeitos externos. |
+| Composição | `separarPalavras` combina normalização, substituição de separadores e `words` com `(.)`. |
+| `map` | `separarPalavras` transforma cada caractere para identificar os separadores. |
+| Fold | `contarFrequencias` usa `foldl'` para acumular ocorrências em um `Map`. |
+| Lambda e funções de ordem superior | A lambda passada a `foldl'` insere cada ocorrência em um novo mapa. |
+
+Os efeitos de saída ficam em `app/Main.hs`. Os próximos recursos devem preservar essa separação entre lógica pura e `IO`.
 
 ## Sobre as implementações
 
