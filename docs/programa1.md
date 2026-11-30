@@ -8,7 +8,7 @@
 - [ ] **Palavras mais frequentes:** apresentar as palavras que aparecem com maior frequência, permitindo ao usuário definir quantas deseja visualizar.
 - [ ] **Remoção de palavras comuns:** permitir desconsiderar palavras pouco relevantes para a análise, como artigos, preposições e conjunções (stopwords).
 - [x] **Ordenação:** apresentar os resultados ordenados por frequência ou alfabeticamente.
-- [ ] **Frequência relativa:** calcular a proporção de ocorrência de cada palavra em  relação ao total de palavras consideradas na análise.
+- [x] **Frequência relativa:** calcular a proporção de ocorrência de cada palavra em  relação ao total de palavras consideradas na análise.
 
 ## Implementação em Haskell
 
