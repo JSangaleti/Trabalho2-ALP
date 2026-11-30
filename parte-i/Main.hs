@@ -4,8 +4,8 @@ import ManipulaArquivo
 import Imprime
 
 
-executar :: String
-executar texto = do
+executar :: IO String -> IO ()
+executar leitura = do
     texto <- leitura
     mostrarResultado texto
     main
@@ -13,11 +13,21 @@ executar texto = do
 mostrarResultado :: String -> IO ()
 mostrarResultado texto = do
     let palavras = separarPalavras texto
+        total = contarPalavras palavras
+        frequencias = contarFrequencias palavras
+
     putStrLn "Palavras:"
     putStrLn (unwords palavras)
-    exibirQuantidade (contarPalavras palavras)
+
+    exibirQuantidade total
+
     putStrLn "Frequências:"
-    mapM_ exibirFrequencia (contarFrequencias palavras)
+    mapM_ exibirFrequencia frequencias
+
+    putStrLn "Frequências relativas:"
+    mapM_ exibirFrequenciaRelativa
+        (frequenciaRelativa frequencias total)
+
 
 main :: IO ()
 main = do
