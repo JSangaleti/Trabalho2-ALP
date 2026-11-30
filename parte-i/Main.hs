@@ -28,6 +28,12 @@ mostrarResultado texto = do
     mapM_ exibirFrequenciaRelativa
         (frequenciaRelativa frequencias total)
 
+    putStrLn "Quantas palavras mais frequentes deseja visualizar?"
+    n <- readLn
+
+    putStrLn "Palavras mais frequentes:"
+    mapM_ exibirFrequencia (palavrasMaisFrequentes frequencias n)
+
 
 main :: IO ()
 main = do

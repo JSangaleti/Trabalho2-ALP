@@ -1,7 +1,7 @@
 module Analisador where
 
-import Data.Char (isAlpha, toLower)
-import Data.List (group, sort)
+import Data.Char
+import Data.List
 
 -- Conta as palavras recursivamente
 contarPalavras :: [String] -> Int
@@ -17,7 +17,9 @@ contarFrequencias :: [String] -> [(String, Int)]
 contarFrequencias palavras =
     [(palavra, 1 + length outras) | palavra : outras <- group (sort palavras)]
 
--- palavrasMaisFrequentes :: [(String, Int)] -> Int -> [String]
+palavrasMaisFrequentes :: [(String, Int)] -> Int -> [(String, Int)]
+palavrasMaisFrequentes frequencias n =
+    take n (sortBy (\(_, a) (_, b) -> compare b a) frequencias)
 
 -- Remove as palavras pouco relevantes para a análise,
 -- como artigos, preposições e conjunções
