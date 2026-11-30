@@ -4,3 +4,6 @@ exibirFrequencia :: (String, Int) -> IO ()
 exibirFrequencia (palavra, frequencia) =
     putStrLn (palavra ++ ": " ++ show frequencia)
 
+exibirQuantidade :: Int -> IO ()
+exibirQuantidade quantidade =
+    putStrLn ("Quantidade de palavras: " ++ show quantidade)

@@ -1,4 +1,4 @@
-# Trabalho2-ALP
+# Trabalho 2 — Aspectos de Linguagens de Programação
 
 Trabalho de Aspectos de Linguagens de Programação da UTFPR. A proposta é fazer um analisador de textos e o Jogo da Vida de Conway usando programação funcional.
 

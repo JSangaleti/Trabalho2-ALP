@@ -3,6 +3,22 @@ import LeEntrada
 import ManipulaArquivo
 import Imprime
 
+
+executar :: String
+executar texto = do
+    texto <- leitura
+    mostrarResultado texto
+    main
+
+mostrarResultado :: String -> IO ()
+mostrarResultado texto = do
+    let palavras = separarPalavras texto
+    putStrLn "Palavras:"
+    putStrLn (unwords palavras)
+    exibirQuantidade (contarPalavras palavras)
+    putStrLn "Frequências:"
+    mapM_ exibirFrequencia (contarFrequencias palavras)
+
 main :: IO ()
 main = do
     putStrLn "1 — Inserir texto"
@@ -14,27 +30,15 @@ main = do
     case opcao of
         "1" -> do
             putStrLn "Digite o texto:"
-            texto <- lerDaEntrada
-            mostrarResultado texto
-            main
+            executar lerDaEntrada
 
         "2" -> do
             putStrLn "Digite o caminho relativo do arquivo:"
             caminho <- lerDaEntrada
-            texto <- lerDeArquivo caminho
-            mostrarResultado texto
-            main
+            executar (lerDeArquivo caminho)
 
         "3" -> putStrLn "Até mais!"
 
         _ -> do
             putStrLn "Opção inválida."
             main
-
-mostrarResultado :: String -> IO ()
-mostrarResultado texto = do
-    let palavras = separarPalavras texto
-    putStrLn "Palavras:"
-    putStrLn (unwords palavras)
-    putStrLn "Frequências:"
-    mapM_ exibirFrequencia (contarFrequencias palavras)
