@@ -49,8 +49,10 @@ mostrarResultado texto = do
     putStrLn "Quantas palavras mais frequentes deseja visualizar?"
     n <- readLn
 
+    -- Apresenta as N palavras mais frequentes, onde 
+    -- N é informado pelo usuário (desconsiderando as stopwords)
     putStrLn "Palavras mais frequentes:"
-    mapM_ exibirFrequencia (palavrasMaisFrequentes frequencias n)
+    mapM_ exibirFrequencia (palavrasMaisFrequentes frequencias_sem_stopwords n)
 
 
 main :: IO ()

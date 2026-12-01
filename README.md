@@ -19,12 +19,17 @@ Esta foi a linguagem escolhida porque, sendo funcional por natureza, não fugir�
 É preciso ter o GHC instalado. Na pasta do projeto, execute:
 
 ```sh
+cd parte-i
 runghc -isrc Main.hs
 ```
 
-O `-isrc` indica onde procurar o módulo `Analisador`. O programa usa um texto de exemplo e mostra as palavras e suas frequências em ordem alfabética.
+O `-isrc` indica onde procurar os módulos. O menu permite digitar um texto, informar o caminho relativo de um arquivo de texto ou sair. Na opção de arquivo, podemos usar `arquivo.txt`, que está na pasta `parte-i`.
 
-Também dá para experimentar as funções no GHCi. Por exemplo:
+Depois da leitura, o programa mostra os resultados com e sem as stopwords. Em cada caso, são apresentadas as palavras, a quantidade total, a frequência de cada uma e a frequência relativa. Os resultados aparecem em ordem alfabética.
+
+Por fim, informamos quantas palavras mais frequentes queremos visualizar. Esse top N usa a lista com as stopwords e mostra primeiro as palavras com maior quantidade de ocorrências.
+
+Também dá para experimentar as funções no GHCi, dentro da pasta `parte-i`. Por exemplo:
 
 ```sh
 ghci src/Analisador.hs
@@ -40,11 +45,64 @@ contarFrequencias ["uva", "pera", "uva"]
 
 ## Conceitos utilizados
 
-Em `src/Analisador.hs`:
+Em `parte-i/src/Analisador.hs`:
 
-- `map`;
-- Lambda;
-- Funções de ordem superior;
-- Composição (`.`);
-- List comprehension;
-- Funções puras e imutabilidade.
+- **`map`:** usado em `separarPalavras` para transformar cada caractere. As letras ficam minúsculas e os demais caracteres viram espaços.
+- **Lambda:** define a transformação passada ao `map` e a comparação das quantidades no `sortBy`.
+- **Funções de ordem superior:** `map` e `sortBy` recebem funções como argumentos, uma para transformar os caracteres e outra para definir a ordem das palavras.
+- **Composição (`.`):** em `separarPalavras`, junta a transformação dos caracteres com a separação feita por `words`.
+- **Recursão:** `contarPalavras` conta os elementos da lista, e `frequenciaRelativa` calcula a proporção de cada palavra, seguindo até a lista ficar vazia.
+- **List comprehension:** usada em `contarFrequencias` para montar os pares de palavra e quantidade, e em `removerStopwords` para manter as palavras que não estão na lista de stopwords.
+- **Funções puras e imutabilidade:** as funções do analisador recebem os dados e retornam novos valores, sem alterar os anteriores. A leitura e a impressão ficam nos outros módulos.
+
+As anotações da parte 1 estão em [docs/programa1.md](docs/programa1.md).
+
+## Exemplo de execução da parte 1
+
+Escolhendo a opção 1, podemos digitar o texto abaixo e depois informar `2` para o top N:
+
+```text
+O gato e a gata. O gato dorme.
+```
+
+Trecho da saída, a partir da análise do texto:
+
+```text
+!!! COM AS STOPWORDS !!!
+Palavras:
+o gato e a gata o gato dorme
+Quantidade de palavras: 8
+Frequências:
+a: 1
+dorme: 1
+e: 1
+gata: 1
+gato: 2
+o: 2
+Frequências relativas:
+a: 0.125
+dorme: 0.125
+e: 0.125
+gata: 0.125
+gato: 0.25
+o: 0.25
+!!! SEM AS STOPWORDS !!!
+Palavras:
+gato gata gato dorme
+Quantidade de palavras: 4
+Frequências:
+dorme: 1
+gata: 1
+gato: 2
+Frequências relativas:
+dorme: 0.25
+gata: 0.25
+gato: 0.5
+Quantas palavras mais frequentes deseja visualizar?
+2
+Palavras mais frequentes:
+gato: 2
+o: 2
+```
+
+A frequência relativa usa o total de cada caso. Por exemplo, `gato` aparece duas vezes: sua proporção é `0.25` entre as 8 palavras originais e `0.5` entre as 4 palavras consideradas sem stopwords.
