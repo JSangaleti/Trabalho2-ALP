@@ -1,4 +1,7 @@
+-- Serve apenas para padronizar a forma que é impresso o resultado
+
 module Imprime where
+
 
 exibirFrequencia :: (String, Int) -> IO ()
 exibirFrequencia (palavra, frequencia) =

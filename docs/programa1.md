@@ -10,7 +10,7 @@
 - [x] **Ordenação:** apresentar os resultados ordenados por frequência ou alfabeticamente.
 - [x] **Frequência relativa:** calcular a proporção de ocorrência de cada palavra em  relação ao total de palavras consideradas na análise.
 
-## Implementação em Haskellcocic
+## Implementação em Haskell
 
 O código de análise está em `parte-i/src/Analisador.hs`:
 
@@ -24,7 +24,7 @@ O código de análise está em `parte-i/src/Analisador.hs`:
 
 Essas funções são puras. A leitura do terminal fica em `parte-i/src/LeEntrada.hs`, a leitura de arquivo em `parte-i/src/ManipulaArquivo.hs` e as funções de impressão em `parte-i/src/Imprime.hs`. O menu e as chamadas dessas funções ficam em `parte-i/Main.hs`.
 
-O programa mostra duas análises: com e sem stopwords. Cada uma usa seu próprio total no cálculo das frequências relativas. O top N é calculado com a lista que mantém as stopwords.
+O programa mostra duas análises: com e sem stopwords. Cada uma usa seu próprio total no cálculo das frequências relativas. O top N é calculado sem stopwords.
 
 Exemplo das etapas da contagem:
 
@@ -41,15 +41,15 @@ contarFrequencias ["uva", "pera", "uva"]
 
 ## Conceitos funcionais
 
-| Conceito | Aplicação concreta | Estado |
-| --- | --- | --- |
-| `map` | Transformar caracteres para separar palavras. | Implementado |
-| Lambda | Definir a transformação do `map` e a comparação do `sortBy`. | Implementado |
-| Funções de ordem superior | Passar funções como argumentos para `map` e `sortBy`. | Implementado |
-| Composição (`.`) | Juntar `map` e `words` em `separarPalavras`. | Implementado |
-| Recursão | Percorrer as listas em `contarPalavras` e `frequenciaRelativa`. | Implementado |
-| List comprehension | Montar os pares de frequência e selecionar palavras que não são stopwords. | Implementado |
-| Imutabilidade e funções puras | Retornar listas sem alterar os argumentos. | Implementado |
-| Ordenação com critério funcional | Usar a comparação do `sortBy` para ordenar as frequências de forma decrescente. | Implementado |
+| Conceito                         | Aplicação concreta                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `map`                            | Transformar caracteres para separar palavras.                                   |
+| Lambda                           | Definir a transformação do `map` e a comparação do `sortBy`.                    |
+| Funções de ordem superior        | Passar funções como argumentos para `map` e `sortBy`.                           |
+| Composição (`.`)                 | Juntar `map` e `words` em `separarPalavras`.                                    |
+| Recursão                         | Percorrer as listas em `contarPalavras` e `frequenciaRelativa`.                 |
+| List comprehension               | Montar os pares de frequência e selecionar palavras que não são stopwords.      |
+| Imutabilidade e funções puras    | Retornar listas sem alterar os argumentos.                                      |
+| Ordenação com critério funcional | Usar a comparação do `sortBy` para ordenar as frequências de forma decrescente. |
 
 Um exemplo de execução está no [README](../README.md).

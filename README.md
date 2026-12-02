@@ -57,6 +57,10 @@ Em `parte-i/src/Analisador.hs`:
 
 As anotações da parte 1 estão em [docs/programa1.md](docs/programa1.md).
 
+## Observação!!
+
+Algumas melhorias que poderiam ser interessantes de acrescentar, mas que não foram, como tratamentos de entrada, não ocorreram pela ausência de sua especificação no trabalho. Como esta equipe tem receio de acrescentar partes que não foram especificadas na atividade devido a experiências ruins quando tivemos "capricho excessivo", por assim dizer, fizemos exatamente conforme estava nos enunciados e na explicação do professor sobre o trabalho em sala de aula.
+
 ## Exemplo de execução da parte 1
 
 Escolhendo a opção 1, podemos digitar o texto abaixo e depois informar `2` para o top N:

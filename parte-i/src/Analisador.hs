@@ -1,3 +1,6 @@
+-- Parte em que está todo o processamento principal
+-- do trabalho, em paradigma funcional puro
+
 module Analisador where
 
 import Data.Char
@@ -29,8 +32,6 @@ removerStopwords palavras =
     where
         stopwords = ["a", "o", "as", "os", "um", "uma", "de", "da", "do",
                     "em", "com", "para", "por", "e", "ou", "mas"]
-
--- Calcula a frequência; importante pela conversão de Int para Float
 
 -- Calcula a frequência relativa de cada palavra (proporção; porcentagem)
 frequenciaRelativa :: [(String, Int)] -> Int -> [(String, Float)]
