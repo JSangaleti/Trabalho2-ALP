@@ -6,7 +6,7 @@ Trabalho de Aspectos de Linguagens de Programação da UTFPR. A proposta é faze
 
 - Juliano Rubio Sangaleti — 2134586
 - Maria Vitória Polido de Souza — 2251868
-- Esther Lyra da Silva Zavan
+- Esther Lyra da Silva Zavan — 2682273
 
 ## Linguagem
 
