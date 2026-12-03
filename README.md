@@ -66,6 +66,19 @@ runghc -iparte-ii/src test/Spec.hs
 
 ## Conceitos utilizados
 
+A tabela reúne os conceitos e as funções em que aparecem nas duas partes:
+
+| Conceito                  | Parte 1 — Analisador de textos                                                                                                                                                               | Parte 2 — Jogo da Vida                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `map`                     | `separarPalavras`: transforma os caracteres do texto.                                                                                                                                        | `lerLinhas`: converte caracteres em booleanos. `exibirTabuleiro`: converte booleanos em caracteres.       |
+| Lambda                    | `separarPalavras`: transforma cada caractere. `palavrasMaisFrequentes`: compara as quantidades no `sortBy`.                                                                                  | `exibirTabuleiro`: escolhe `o` ou `.` para cada célula.                                                   |
+| Funções de ordem superior | `separarPalavras` usa `map`; `palavrasMaisFrequentes` usa `sortBy`; `mostrarResultado` usa `mapM_`. Essas funções recebem outras funções.                                                    | `exibirTabuleiro` usa `map` e `mapM_`; `lerLinhas` usa `map` e `all`, passando funções como argumentos.   |
+| Composição (`.`)          | `separarPalavras`: combina `map` com `words`.                                                                                                                                                | `exibirTabuleiro`: combina `map` com `putStrLn`.                                                          |
+| Recursão                  | `contarPalavras` e `frequenciaRelativa`: percorrem as listas. `main` e `executar`: repetem o menu.                                                                                           | `lerTabuleiro` e `lerLinhas`: repetem a leitura. `executar` e `executarContinuamente`: continuam o jogo.  |
+| List comprehension        | `contarFrequencias`: monta os pares de palavra e quantidade. `removerStopwords`: seleciona as palavras.                                                                                      | `contarVizinhas`: seleciona vizinhas vivas. `proximaGeracao`: monta o novo tabuleiro.                     |
+| Funções puras             | `contarPalavras`, `separarPalavras`, `contarFrequencias`, `removerStopwords`, `frequenciaRelativa` e `palavrasMaisFrequentes`: calculam resultados apenas a partir dos argumentos, sem `IO`. | `estaViva`, `contarVizinhas`, `proximoEstado` e `proximaGeracao`: calculam o estado das células sem `IO`. |
+| Imutabilidade             | `separarPalavras`, `removerStopwords` e `palavrasMaisFrequentes`: retornam listas sem modificar as recebidas.                                                                                | `proximaGeracao`: produz um novo tabuleiro, preservando a geração anterior.                               |
+
 Em `parte-i/src/Analisador.hs`:
 
 - **`map`:** usado em `separarPalavras` para transformar cada caractere. As letras ficam minúsculas e os demais caracteres viram espaços.
