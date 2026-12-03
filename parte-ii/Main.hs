@@ -15,7 +15,7 @@ executar tabuleiro geracao = do
     opcao <- lerDaEntrada
 
     case opcao of
-        "1" -> executar (proximaGeracao tabuleiro) (geracao + 1)
+        "1" -> executar (proximaGeracao tabuleiro) (geracao + 1) -- Recursão com novos valores.
 
         "2" -> do
             putStrLn "Intervalo entre gerações, em milissegundos (maior que zero):"
@@ -24,10 +24,10 @@ executar tabuleiro geracao = do
             if intervalo > 0
                 then do
                     putStrLn "Pressione Enter para interromper."
-                    executarContinuamente tabuleiro geracao intervalo
+                    executarContinuamente tabuleiro geracao intervalo -- Recursão entre os modos.
                 else do
                     putStrLn "O intervalo deve ser maior que zero."
-                    executar tabuleiro geracao
+                    executar tabuleiro geracao -- Recursão.
 
         "3" -> do
             putStrLn "Geração final:"
@@ -36,7 +36,7 @@ executar tabuleiro geracao = do
 
         _ -> do
             putStrLn "Opção inválida."
-            executar tabuleiro geracao
+            executar tabuleiro geracao -- Recursão.
 
 -- Aguarda uma entrada durante a pausa escolhida.
 -- Se o usuário pressionar Enter, volta ao menu com a geração atual.
@@ -49,13 +49,13 @@ executarContinuamente tabuleiro geracao intervalo = do
         then do
             _ <- lerDaEntrada
             putStrLn "Execução interrompida."
-            executar tabuleiro geracao
+            executar tabuleiro geracao -- Recursão entre os modos.
         else do
-            let novoTabuleiro = proximaGeracao tabuleiro
+            let novoTabuleiro = proximaGeracao tabuleiro -- Imutabilidade: preserva o anterior.
                 novaGeracao = geracao + 1
 
             exibirGeracao novaGeracao novoTabuleiro
-            executarContinuamente novoTabuleiro novaGeracao intervalo
+            executarContinuamente novoTabuleiro novaGeracao intervalo -- Recursão.
 
 main :: IO ()
 main = do

@@ -1,5 +1,6 @@
 -- Arquivo principal em que funciona toda a lógica do
 -- jogo da vida
+-- Funções puras: resultados dependem apenas dos argumentos.
 
 module JogoDaVida where
 
@@ -26,7 +27,7 @@ estaViva tabuleiro linha coluna
 -- sem incluir a própria célula na contagem
 contarVizinhas :: [[Bool]] -> Int -> Int -> Int
 contarVizinhas tabuleiro linha coluna =
-    length [(l, c) | l <- [linha - 1 .. linha + 1],
+    length [(l, c) | l <- [linha - 1 .. linha + 1], -- List comprehension.
         c <- [coluna - 1 .. coluna + 1],
         (l, c) /= (linha, coluna), estaViva tabuleiro l c]
 
@@ -43,8 +44,8 @@ proximoEstado tabuleiro linha coluna
 -- Gera uma nova lista, calculando todas as células
 -- apenas com os valores do tabuleiro anterior
 proximaGeracao :: [[Bool]] -> [[Bool]]
-proximaGeracao tabuleiro =
-    [ [proximoEstado tabuleiro linha coluna
+proximaGeracao tabuleiro = -- Imutabilidade: cria um novo tabuleiro.
+    [ [proximoEstado tabuleiro linha coluna -- List comprehensions.
         | coluna <- [0 .. length (tabuleiro !! linha) - 1]]
     | linha <- [0 .. length tabuleiro - 1]
     ]

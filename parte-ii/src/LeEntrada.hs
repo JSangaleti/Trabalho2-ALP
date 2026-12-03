@@ -19,19 +19,19 @@ lerTabuleiro = do
             lerLinhas linhas colunas
         else do
             putStrLn "As quantidades devem ser maiores que zero."
-            lerTabuleiro
+            lerTabuleiro -- Recursão.
 
 -- Lê as linhas recursivamente e transforma os caracteres
 -- em valores booleanos para formar o tabuleiro
 lerLinhas :: Int -> Int -> IO [[Bool]]
-lerLinhas 0 _ = return []
+lerLinhas 0 _ = return [] -- Caso base da recursão.
 lerLinhas quantidade colunas = do
     linha <- lerDaEntrada
 
-    if length linha == colunas && all (`elem` ".o") linha
+    if length linha == colunas && all (`elem` ".o") linha -- Ordem superior: all recebe um predicado.
         then do
-            restante <- lerLinhas (quantidade - 1) colunas
-            return (map (== 'o') linha : restante)
+            restante <- lerLinhas (quantidade - 1) colunas -- Recursão.
+            return (map (== 'o') linha : restante) -- map e ordem superior.
         else do
             putStrLn ("Use exatamente " ++ show colunas ++ " células, com o ou .")
-            lerLinhas quantidade colunas
+            lerLinhas quantidade colunas -- Recursão.

@@ -6,7 +6,7 @@ module Imprime where
 -- Converte as células em caracteres e imprime cada linha
 exibirTabuleiro :: [[Bool]] -> IO ()
 exibirTabuleiro tabuleiro =
-    mapM_ (putStrLn . map (\viva -> if viva then 'o' else '.')) tabuleiro
+    mapM_ (putStrLn . map (\viva -> if viva then 'o' else '.')) tabuleiro -- map, lambda, composição e ordem superior.
 
 exibirGeracao :: Int -> [[Bool]] -> IO ()
 exibirGeracao geracao tabuleiro = do

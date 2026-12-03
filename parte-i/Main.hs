@@ -8,7 +8,7 @@ executar :: IO String -> IO ()
 executar leitura = do
     texto <- leitura
     mostrarResultado texto
-    main
+    main -- Recursão entre executar e main.
 
 mostrarResultado :: String -> IO ()
 mostrarResultado texto = do
@@ -27,10 +27,10 @@ mostrarResultado texto = do
     exibirQuantidade total
 
     putStrLn "Frequências:"
-    mapM_ exibirFrequencia frequencias
+    mapM_ exibirFrequencia frequencias -- Ordem superior.
 
     putStrLn "Frequências relativas:"
-    mapM_ exibirFrequenciaRelativa
+    mapM_ exibirFrequenciaRelativa -- Ordem superior.
         (frequenciaRelativa frequencias total)
 
     putStrLn "!!! SEM AS STOPWORDS !!!"
@@ -40,10 +40,10 @@ mostrarResultado texto = do
     exibirQuantidade total_sem_stopwords
 
     putStrLn "Frequências:"
-    mapM_ exibirFrequencia frequencias_sem_stopwords
+    mapM_ exibirFrequencia frequencias_sem_stopwords -- Ordem superior.
 
     putStrLn "Frequências relativas:"
-    mapM_ exibirFrequenciaRelativa
+    mapM_ exibirFrequenciaRelativa -- Ordem superior.
         (frequenciaRelativa frequencias_sem_stopwords total_sem_stopwords)
 
     putStrLn "Quantas palavras mais frequentes deseja visualizar?"
@@ -52,7 +52,7 @@ mostrarResultado texto = do
     -- Apresenta as N palavras mais frequentes, onde 
     -- N é informado pelo usuário (desconsiderando as stopwords)
     putStrLn "Palavras mais frequentes:"
-    mapM_ exibirFrequencia (palavrasMaisFrequentes frequencias_sem_stopwords n)
+    mapM_ exibirFrequencia (palavrasMaisFrequentes frequencias_sem_stopwords n) -- Ordem superior.
 
 
 main :: IO ()
@@ -77,4 +77,4 @@ main = do
 
         _ -> do
             putStrLn "Opção inválida."
-            main
+            main -- Recursão.
