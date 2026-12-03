@@ -43,6 +43,27 @@ contarFrequencias ["uva", "pera", "uva"]
 -- [("pera",1),("uva",2)]
 ```
 
+## Como executar a parte 2
+
+Na pasta do projeto, execute:
+
+```sh
+cd parte-ii
+runghc -isrc Main.hs
+```
+
+Informamos a quantidade de linhas e colunas e depois digitamos cada linha do tabuleiro. Usamos `o` para célula viva e `.` para célula morta. Cada linha deve ter a quantidade de colunas informada.
+
+O programa mostra a geração inicial, numerada como zero. O menu permite avançar uma geração, executar automaticamente ou sair. Na execução automática, informamos o intervalo em milissegundos. Por exemplo, `1000` corresponde a um segundo. Para interromper, pressionamos Enter; o programa mostra a geração atual e volta ao menu. Ao sair, a geração final também é exibida.
+
+O tabuleiro tem tamanho fixo e as posições fora dele são consideradas mortas. Assim como na parte 1, as entradas numéricas são feitas com `readLn`, esperando números inteiros.
+
+Para executar os testes da parte 2, use este comando na raiz do projeto:
+
+```sh
+runghc -iparte-ii/src test/Spec.hs
+```
+
 ## Conceitos utilizados
 
 Em `parte-i/src/Analisador.hs`:
@@ -56,6 +77,17 @@ Em `parte-i/src/Analisador.hs`:
 - **Funções puras e imutabilidade:** as funções do analisador recebem os dados e retornam novos valores, sem alterar os anteriores. A leitura e a impressão ficam nos outros módulos.
 
 As anotações da parte 1 estão em [docs/programa1.md](docs/programa1.md).
+
+Na parte 2:
+
+- **List comprehension:** `contarVizinhas`, em `parte-ii/src/JogoDaVida.hs`, seleciona as posições vizinhas com células vivas. `proximaGeracao` monta as linhas do novo tabuleiro.
+- **Funções puras e imutabilidade:** as funções de `JogoDaVida.hs` retornam novos valores. Todas as células da próxima geração são calculadas usando apenas o tabuleiro anterior.
+- **`map` e lambda:** `exibirTabuleiro`, em `parte-ii/src/Imprime.hs`, transforma os valores booleanos em `o` e `.`. A função anônima define qual caractere representa cada célula.
+- **Composição (`.`):** em `exibirTabuleiro`, junta a transformação de uma linha com sua impressão.
+- **Funções de ordem superior:** `map` transforma as células, `mapM_` imprime as linhas e `all` verifica os caracteres da entrada.
+- **Recursão:** `lerLinhas`, em `parte-ii/src/LeEntrada.hs`, lê o tabuleiro. `executar` e `executarContinuamente`, em `parte-ii/Main.hs`, repetem o menu e a evolução das gerações, passando os novos valores nas chamadas.
+
+As anotações da parte 2 estão em [docs/programa2.md](docs/programa2.md).
 
 ## Observação!!
 
@@ -110,3 +142,43 @@ o: 2
 ```
 
 A frequência relativa usa o total de cada caso. Por exemplo, `gato` aparece duas vezes: sua proporção é `0.25` entre as 8 palavras originais e `0.5` entre as 4 palavras consideradas sem stopwords.
+
+## Exemplo de execução da parte 2
+
+Informamos `5` para linhas e colunas e digitamos o Blinker do enunciado:
+
+```text
+.....
+..o..
+..o..
+..o..
+.....
+```
+
+O programa mostra:
+
+```text
+Geração: 0
+.....
+..o..
+..o..
+..o..
+.....
+
+1 — Avançar uma geração
+2 — Executar automaticamente
+3 — Sair
+```
+
+Escolhendo `1`, aparece:
+
+```text
+Geração: 1
+.....
+.....
+.ooo.
+.....
+.....
+```
+
+Avançando mais uma vez, o Blinker volta à disposição inicial. Para observar a alternância automaticamente, escolhemos `2`, informamos o intervalo e pressionamos Enter quando quisermos interromper.

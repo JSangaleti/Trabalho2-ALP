@@ -14,20 +14,24 @@ tabuleiroInicial =
     , [False, False, False, False, False]
     ]
 
+-- Consulta uma célula. As posições fora do tabuleiro
+-- são consideradas mortas.
 estaViva :: [[Bool]] -> Int -> Int -> Bool
 estaViva tabuleiro linha coluna
     | linha < 0 || linha >= length tabuleiro = False
     | coluna < 0 || coluna >= length (tabuleiro !! linha) = False
     | otherwise = (tabuleiro !! linha) !! coluna
 
--- Conta as células vizinhas em todas as direções
+-- Conta as células vizinhas em todas as direções,
+-- sem incluir a própria célula na contagem
 contarVizinhas :: [[Bool]] -> Int -> Int -> Int
-contarVizinhas tabuleiro linha coluna = 
-    length [(l, c) | l <- [linha-1 .. linha+1], c <- [coluna-1 .. coluna+1],
-           (l, c) /= (linha, coluna), estaViva tabuleiro l c]
+contarVizinhas tabuleiro linha coluna =
+    length [(l, c) | l <- [linha - 1 .. linha + 1],
+        c <- [coluna - 1 .. coluna + 1],
+        (l, c) /= (linha, coluna), estaViva tabuleiro l c]
 
--- Define o estado de uma determinada célula com base na quantidade
--- de células vizinhas: se < 2 ou > 3, é morta. Se == 2 ou == 3, é viva
+-- Uma célula viva sobrevive com duas ou três vizinhas vivas.
+-- Uma célula morta nasce apenas se tiver três vizinhas vivas.
 -- True = viva; False = morta
 proximoEstado :: [[Bool]] -> Int -> Int -> Bool
 proximoEstado tabuleiro linha coluna
@@ -36,9 +40,11 @@ proximoEstado tabuleiro linha coluna
     where
         vizinhas = contarVizinhas tabuleiro linha coluna
 
--- Gera o próximo tabuleiro com base nas condições pré-determinadas
+-- Gera uma nova lista, calculando todas as células
+-- apenas com os valores do tabuleiro anterior
 proximaGeracao :: [[Bool]] -> [[Bool]]
 proximaGeracao tabuleiro =
-    [[proximoEstado tabuleiro linha coluna
-    | coluna <- [0 .. length (tabuleiro !! linha) - 1]]
-    | linha <- [ 0 .. length tabuleiro - 1]]
+    [ [proximoEstado tabuleiro linha coluna
+        | coluna <- [0 .. length (tabuleiro !! linha) - 1]]
+    | linha <- [0 .. length tabuleiro - 1]
+    ]
