@@ -24,7 +24,7 @@ Em `parte-ii/src/JogoDaVida.hs`:
 - `proximoEstado :: [[Bool]] -> Int -> Int -> Bool`: uma célula viva sobrevive com duas ou três vizinhas vivas. Uma célula morta nasce com exatamente três. Nos demais casos, fica morta.
 - `proximaGeracao :: [[Bool]] -> [[Bool]]`: monta um novo tabuleiro com list comprehensions. Todas as posições usam exclusivamente o tabuleiro anterior.
 
-O valor `tabuleiroInicial` contém o Blinker do professor para experimentos e testes. A execução pelo menu usa o tabuleiro informado pelo usuário.
+O valor `tabuleiroInicial` contém o Blinker do professor para experimentos no GHCi. A execução pelo menu usa o tabuleiro informado pelo usuário.
 
 A leitura fica em `parte-ii/src/LeEntrada.hs`, e a impressão fica em `parte-ii/src/Imprime.hs`. O `Main.hs` mantém o tabuleiro e o número da geração nos argumentos das funções recursivas.
 
@@ -40,15 +40,5 @@ Na execução automática, `hWaitForInput` aguarda uma entrada durante o interva
 | Composição (`.`) | Combinar a transformação de uma linha com sua impressão. |
 | Funções de ordem superior | Passar funções para `map`, `mapM_` e `all`. |
 | Recursão | Ler as linhas e continuar a execução com o novo tabuleiro. |
-
-## Testes
-
-Na raiz do projeto:
-
-```sh
-runghc -iparte-ii/src test/Spec.hs
-```
-
-Os casos verificam tabuleiro vazio, limites, contagem de vizinhas, sobrevivência, isolamento, superpopulação, reprodução, um bloco estável e o Blinker. Para o Blinker, conferimos a configuração horizontal após uma geração e o retorno à configuração inicial após duas gerações.
 
 As instruções de execução e o exemplo do enunciado estão no [README](../README.md).

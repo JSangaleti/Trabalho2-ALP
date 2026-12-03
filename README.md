@@ -27,7 +27,7 @@ O `-isrc` indica onde procurar os módulos. O menu permite digitar um texto, inf
 
 Depois da leitura, o programa mostra os resultados com e sem as stopwords. Em cada caso, são apresentadas as palavras, a quantidade total, a frequência de cada uma e a frequência relativa. Os resultados aparecem em ordem alfabética.
 
-Por fim, informamos quantas palavras mais frequentes queremos visualizar. Esse top N usa a lista com as stopwords e mostra primeiro as palavras com maior quantidade de ocorrências.
+Por fim, informamos quantas palavras mais frequentes queremos visualizar. Esse top N usa a lista sem as stopwords e mostra primeiro as palavras com maior quantidade de ocorrências.
 
 Também dá para experimentar as funções no GHCi, dentro da pasta `parte-i`. Por exemplo:
 
@@ -57,12 +57,6 @@ Informamos a quantidade de linhas e colunas e depois digitamos cada linha do tab
 O programa mostra a geração inicial, numerada como zero. O menu permite avançar uma geração, executar automaticamente ou sair. Na execução automática, informamos o intervalo em milissegundos. Por exemplo, `1000` corresponde a um segundo. Para interromper, pressionamos Enter; o programa mostra a geração atual e volta ao menu. Ao sair, a geração final também é exibida.
 
 O tabuleiro tem tamanho fixo e as posições fora dele são consideradas mortas. Assim como na parte 1, as entradas numéricas são feitas com `readLn`, esperando números inteiros.
-
-Para executar os testes da parte 2, use este comando na raiz do projeto:
-
-```sh
-runghc -iparte-ii/src test/Spec.hs
-```
 
 ## Conceitos utilizados
 
@@ -151,7 +145,7 @@ Quantas palavras mais frequentes deseja visualizar?
 2
 Palavras mais frequentes:
 gato: 2
-o: 2
+dorme: 1
 ```
 
 A frequência relativa usa o total de cada caso. Por exemplo, `gato` aparece duas vezes: sua proporção é `0.25` entre as 8 palavras originais e `0.5` entre as 4 palavras consideradas sem stopwords.
